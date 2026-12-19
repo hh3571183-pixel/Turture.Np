@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TURTURE - Crazy Crunch World</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#171322;
+ color:white;
+ text-align:center;
+ overflow-x:hidden;
+}
+header{
+ background:linear-gradient(120deg,#ff321c,#ff9c00);
+ padding:24px 10px;
+}
+header h1{
+ font-size:45px;
+ letter-spacing:5px;
+ margin:0;
+ font-weight:1000;
+}
+header p{font-weight:bold}
+
+nav{
+ background:#292238;
+ padding:15px;
+ position:sticky;
+ top:0;
+ z-index:5;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:10px;
+ font-weight:bold;
+}
+
+.hero{
+ padding:55px 15px;
+ background:linear-gradient(135deg,#ff4c22,#8c20bc);
+}
+.hero h2{font-size:32px}
+.hero button{font-size:17px}
+
+button{
+ background:#ffbd24;
+ color:#26172b;
+ border:0;
+ border-radius:12px;
+ padding:12px 18px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:6px;
+}
+button:active{transform:scale(.92)}
+
+.products{padding:35px 15px}
+.products h2{font-size:29px}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+ max-width:750px;
+ margin:auto;
+}
+.product{
+ background:#292238;
+ border-radius:17px;
+ padding:12px;
+ box-shadow:0 5px 18px #0005;
+}
+.packet{
+ height:165px;
+ width:100%;
+ border-radius:13px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ border:3px solid #ffffff55;
+ cursor:pointer;
+ transition:.3s;
+ position:relative;
+ overflow:hidden;
+}
+.packet:active{transform:rotate(-5deg) scale(.94)}
+.packet strong{
+ font-size:25px;
+ letter-spacing:2px;
+ text-shadow:2px 3px 4px #0008;
+}
+.packet small{margin-top:12px;font-weight:bold}
+
+.red{background:linear-gradient(140deg,#ff1616,#8b0000)}
+.green{background:linear-gradient(140deg,#31d65e,#087438)}
+.yellow{background:linear-gradient(140deg,#ffe347,#e58b00)}
+.orange{background:linear-gradient(140deg,#ff9633,#e52c00)}
+.purple{background:linear-gradient(140deg,#d64bff,#6516a3)}
+.blue{background:linear-gradient(140deg,#36d8ff,#1453bc)}
+
+.price{color:#ffcc43;font-size:22px;font-weight:bold}
+.product h3{margin:12px 0 5px}
+
+.cart,.game{
+ background:#292238;
+ padding:30px 12px;
+ margin:20px 10px;
+ border-radius:18px;
+}
+#cartItems{line-height:2}
+#popup{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:20;
+ background:#000b;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.popupBox{
+ background:linear-gradient(140deg,#ff7a18,#a52be2);
+ padding:30px 18px;
+ border-radius:25px;
+ width:100%;
+ max-width:350px;
+ animation:appear .4s;
+ box-shadow:0 0 30px #ffb52c;
+}
+.popupBox h2{font-size:27px}
+.popupBox p{font-size:18px}
+@keyframes appear{
+ from{transform:scale(.2) rotate(-15deg);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.spark{
+ position:fixed;
+ pointer-events:none;
+ z-index:30;
+ animation:fly 1s forwards;
+ font-size:24px;
+}
+@keyframes fly{
+ to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}
+}
+.shake{animation:shake .4s}
+@keyframes shake{
+ 0%,100%{transform:translateX(0)}
+ 25%{transform:translateX(-8px)}
+ 75%{transform:translateX(8px)}
+}
+#gameArea{
+ height:200px;
+ background:#171322;
+ border-radius:14px;
+ position:relative;
+ overflow:hidden;
+ margin:15px auto;
+ max-width:450px;
+}
+#snack{
+ position:absolute;
+ font-size:45px;
+ cursor:pointer;
+ left:40%;
+ top:40%;
+}
+footer{
+ padding:25px;
+ background:#100d19;
+ color:#bbb;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TURTURE</h1>
+<p>🔥 CRAZY CRUNCH WORLD 🔥</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Snacks</a>
+<a href="#game">Games</a>
+<a href="#cart">Cart 🛒</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>WELCOME TO THE CRAZY WORLD! 😂</h2>
+<p>Touch a packet. Discover the madness!</p>
+<button onclick="surprise()">🎁 Random Surprise</button>
+</section>
+
+<section class="products" id="products">
+<h2>🌈 PICK YOUR CRUNCH</h2>
+<p>Every packet hides a surprise!</p>
+
+<div class="grid">
+
+<div class="product">
+<div class="packet red" onclick="magic(0)">
+<strong>TURTURE</strong><small>🔥 FIRE MASALA</small>
+</div>
+<h3>Red Turture</h3>
+<p>Fire Masala</p>
+<div class="price">Rs. 5</div>
+<button onclick="add('Red Turture')">Add to Cart</button>
+</div>
+
+<div class="product">
+<div class="packet green" onclick="magic(1)">
+<strong>TURTURE</strong><small>🌿 MINT MAGIC</small>
+</div>
+<h3>Green Turture</h3>
+<p>Mint Magic</p>
+<div class="price">Rs. 5</div>
+<button onclick="add('Green Turture')">Add to Cart</button>
+</div>
+
+<div class="product">
+<div class="packet yellow" onclick="magic(2)">
+<strong>TURTURE</strong><small>🧀 CHEESE BLAST</small>
+</div>
+<h3>Yellow Turture</h3>
+<p>Cheese Blast</p>
+<div class="price">Rs. 5</div>
+<button onclick="add('Yellow Turture')">Add to Cart</button>
+</div>
+
+<div class="product">
+<div class="packet orange" onclick="magic(3)">
+<strong>TURTURE</strong><small>🍊 TANGY BLAST</small>
+</div>
+<h3>Orange Turture</h3>
+<p>Tangy Blast</p>
+<div class="price">Rs. 5</div>
+<button onclick="add('Orange Turture')">Add to Cart</button>
+</div>
+
+<div class="product">
+<div class="packet purple" onclick="magic(4)">
+<strong>TURTURE</strong><small>💜 CRAZY BERRY</small>
+</div>
+<h3>Purple Turture</h3>
+<p>Crazy Berry</p>
+<div class="price">Rs. 5</div>
+<button onclick="add('Purple Turture')">Add to Cart</button>
+</div>
+
+<div class="product">
+<div class="packet blue" onclick="magic(5)">
+<strong>TURTURE</strong><small>💙 COOL BLAST</small>
+</div>
+<h3>Blue Turture</h3>
+<p>Cool Blast</p>
+<div class="price">Rs. 5</div>
+<button onclick="add('Blue Turture')">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<div id="popup">
+<div class="popupBox">
+<h2 id="popTitle">SURPRISE!</h2>
+<p id="popText"></p>
+<button onclick="closePopup()">HAHA! CLOSE 😂</button>
+</div>
+</div>
+
+<section class="game" id="game">
+<h2>🎮 CATCH THE CRUNCH!</h2>
+<p>Tap the moving snack as many times as you can!</p>
+<h3>Score: <span id="score">0</span></h3>
+<div id="gameArea">
+<div id="snack" onclick="catchSnack()">🥨</div>
+</div>
+<button onclick="startGame()">START GAME</button>
+<p id="gameMessage">Let's see your snack-catching skills!</p>
+</section>
+
+<section class="cart" id="cart">
+<h2>🛒 YOUR CART</h2>
+<div id="cartItems">Your cart is empty.</div>
+<h2 id="total">Total: Rs. 0</h2>
+<button onclick="checkout()">PLACE ORDER</button>
+</section>
+
+<footer>
+<h2>TURTURE 🌶️</h2>
+<p>Crunch It. Love It. Repeat It!</p>
+<p>Made for fun. Powered by crunch!</p>
+</footer>
+
+<script>
+const messages=[
+ ["🔥 FIRE ATTACK!","Warning! This packet has more attitude than your alarm clock!"],
+ ["✨ MINT MAGIC!","So cool that even your fridge feels jealous!"],
+ ["😂 CHEESE BLAST!","Cheese level: Your homework is officially forgotten!"],
+ ["🍊 TANGY MODE!","Your tongue just joined a roller coaster!"],
+ ["💜 PURPLE POWER!","You found the mysterious snack of the universe!"],
+ ["💙 COOL BLAST!","Cooler than your phone at 2% battery!"]
+];
+
+function popup(title,message){
+ document.getElementById("popTitle").innerText=title;
+ document.getElementById("popText").innerText=message;
+ document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+ document.getElementById("popup").style.display="none";
+}
+
+function magic(i){
+ const m=messages[i];
+ popup(m[0],m[1]);
+ if(i===1 || i===4) sparkles();
+ if(i===0 || i===3) {
+   document.querySelector(".popupBox").classList.add("shake");
+   setTimeout(()=>document.querySelector(".popupBox").classList.remove("shake"),500);
+ }
+}
+
+function surprise(){
+ const i=Math.floor(Math.random()*messages.length);
+ magic(i);
+}
+
+function sparkles(){
+ const symbols=["✨","⭐","💫","🌟","🎉"];
+ for(let i=0;i<24;i++){
+  const s=document.createElement("div");
+  s.className="spark";
+  s.innerText=symbols[Math.floor(Math.random()*symbols.length)];
+  s.style.left=(Math.random()*90)+"vw";
+  s.style.top=(Math.random()*80)+"vh";
+  s.style.setProperty("--x",(Math.random()*200-100)+"px");
+  s.style.setProperty("--y",(Math.random()*200-100)+"px");
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),1100);
+ }
+}
+
+let cart={};
+function add(name){
+ cart[name]=(cart[name]||0)+1;
+ updateCart();
+}
+function updateCart(){
+ let output="",total=0;
+ for(let n in cart){
+  output+=`<p>${n} × ${cart[n]} = Rs. ${cart[n]*5}</p>`;
+  total+=cart[n]*5;
+ }
+ document.getElementById("cartItems").innerHTML=output||"Your cart is empty.";
+ document.getElementById("total").innerText="Total: Rs. "+total;
+}
+function checkout(){
+ if(Object.keys(cart).length===0){
+  popup("EMPTY CART 😂","Bro! You can't order invisible snacks!");
+  return;
+ }
+ popup("ORDER SUMMARY 🎉",
+ "Your total is Rs. "+Object.values(cart).reduce((a,b)=>a+b,0)*5+
+ ". This is a demo cart. No real order has been placed!");
+}
+
+let score=0,playing=false,gameTimer;
+function startGame(){
+ clearTimeout(gameTimer);
+ score=0;
+ playing=true;
+ document.getElementById("score").innerText=score;
+ document.getElementById("gameMessage").innerText="GO GO GO!";
+ moveSnack();
+ gameTimer=setTimeout(()=>{
+  playing=false;
+  document.getElementById("gameMessage").innerText=
+  "Game over! Your score: "+score+" 🎉";
+ },20000);
+}
+function moveSnack(){
+ const area=document.getElementById("gameArea");
+ const snack=document.getElementById("snack");
+ snack.style.left=Math.random()*(area.clientWidth-55)+"px";
+ snack.style.top=Math.random()*(area.clientHeight-55)+"px";
+}
+function catchSnack(){
+ if(!playing)return;
+ score++;
+ document.getElementById("score").innerText=score;
+ moveSnack();
+ if(score%5===0) sparkles();
+}
+</script>
+</body>
+</html>
